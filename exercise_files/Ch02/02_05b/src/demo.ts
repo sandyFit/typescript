@@ -1,8 +1,18 @@
 interface Contact {
     id: number;
     name: string;
+    clone(name: string): Contact
 }
 
-function clone(source) {
+function clone<T>(source: T): T {
     return Object.apply({}, source);
 }
+
+const a: Contact = {
+    id: 123,
+    name: "Homer Simpson",
+    clone(name: string) {
+        return { ...this, name };
+    }
+};
+const b = clone(a)
