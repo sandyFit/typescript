@@ -1,15 +1,14 @@
 type ContactName = string;
 
-enum ContactStatus {
-    Active = "active",
-    Inactive = "inactive",
-    New = "new"
-}
+type ContactStatus = "active" | "inactive" | "new";
+
+type ContactBirthDate = Date | string | number
+
 
 interface Contact {
     id: number;
     name: ContactName;
-    birthDate?: Date;
+    birthDate?: ContactBirthDate;
     status?: ContactStatus;
 }
 
@@ -34,6 +33,8 @@ function getBirthDate(contact: Contact) {
 }
 
 let primaryContact: Contact = {
-    id: 12345,
-    name: "Jamie Johnson"
+    id: 12345,  
+    name: "Jamie Johnson",
+    status: "active",
+    birthDate: "29-10-1980"
 }
