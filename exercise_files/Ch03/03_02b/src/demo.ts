@@ -16,4 +16,6 @@ let primaryContact: Contact = {
     status: "active"
 }
 
-const fields: ContactFields = "id"
+function getValue<T, K extends keyof T>(source: T, propertyName: K) {
+    return source[propertyName];
+}

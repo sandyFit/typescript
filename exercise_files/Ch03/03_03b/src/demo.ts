@@ -16,7 +16,12 @@ interface Contact {
     status?: ContactStatus;
 }
 
-function toContact(nameOrContact) {
+/**
+ * typeof value → gives you the type of a value
+ * keyof type → gives you the keys of a type
+ */
+
+function toContact(nameOrContact: string | Contact): Contact {
     if (typeof nameOrContact === "object") {
         return {
             id: nameOrContact.id,
@@ -32,3 +37,9 @@ function toContact(nameOrContact) {
         }
     }
 }
+const myType = { min: 1, max: 20 };
+// The source parameter must have the same shape as myType:
+// {min: number;max: number;}
+function save(source: typeof myType) { }
+    
+
